@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage Winners – ATC Awards Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+  <style>
+    .page-header {
+      margin-bottom: 32px;
+    }
+    .page-header h1 {
+      margin: 0 0 8px 0;
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--brand) 0%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    .loading-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+    .loading-spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid var(--line);
+      border-top-color: var(--brand);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .winners-category-section {
+      margin-bottom: 40px;
+    }
+    .category-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0 0 24px 0;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--brand);
+      color: var(--text);
+    }
+    .winners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .winner-admin-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+    .winner-admin-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      border-color: var(--brand);
+    }
+    .winner-admin-image {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      background: #e5e7eb;
+    }
+    .winner-admin-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .trophy-badge {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #0a2a3a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 10;
+      border: 3px solid rgba(255, 255, 255, 0.5);
+    }
+    .trophy-badge.gold {
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+    }
+    .trophy-badge.silver {
+      background: linear-gradient(135deg, #C0C0C0, #A8A8A8);
+    }
+    .trophy-badge.bronze {
+      background: linear-gradient(135deg, #CD7F32, #B87333);
+    }
+    .trophy-badge.rank-other {
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      font-size: 1.2rem;
+      color: var(--on-dark);
+    }
+    .winner-admin-content {
+      padding: 20px;
+    }
+    .winner-admin-content h4 {
+      margin: 0 0 8px 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .winner-company {
+      margin: 0 0 12px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .winner-stats {
+      display: flex;
+      gap: 16px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .winner-stats .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    .winner-stats .stat-item svg {
+      color: var(--brand);
+    }
+    .announced-date {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filters .tag {
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: var(--panel);
+      border: 2px solid var(--line);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .filters .tag:hover {
+      border-color: var(--brand);
+      background: rgba(242, 194, 48, 0.1);
+    }
+    .filters .tag.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #0a2a3a;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-header">
+    <div class="container admin-nav">
+      <div class="admin-nav-links">
+        <a href="index.html">Dashboard</a>
+        <a href="nominees.html">Nominees</a>
+        <a href="categories.html">Categories</a>
+        <a href="nominations.html">Nominations</a>
+        <a href="votes.html">Votes</a>
+        <a href="winners.html" class="active">Winners</a>
+      </div>
+      <div class="admin-nav-user">
+        <span id="admin-username"></span>
+        <a href="#" onclick="logout()">Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container pad">
+    <div class="page-header">
+      <h1>Manage Winners</h1>
+      <p class="page-subtitle">View and manage award winners</p>
+    </div>
+    
+    <div class="filters" style="margin-bottom: 24px;">
+      <span class="tag active" data-year="all" onclick="filterYear('all')">All Years</span>
+    </div>
+
+    <div id="winners-list">
+      <div class="loading-state">
+        <div class="loading-spinner"></div>
+        <p>Loading winners...</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let currentYear = 'all';
+    let allWinners = [];
+
+    // Check authentication
+    (async function() {
+      try {
+        const res = await fetch('../api/admin/login.php');
+        const data = await res.json();
+        if (!data.logged_in) {
+          window.location.href = 'login.html';
+          return;
+        }
+        document.getElementById('admin-username').textContent = data.username;
+        await loadWinners();
+      } catch (e) {
+        window.location.href = 'login.html';
+      }
+    })();
+
+    async function loadWinners() {
+      try {
+        const currentY = new Date().getFullYear();
+        const res = await fetch(`../api/winners.php?year=${currentY}`);
+        const data = await res.json();
+        allWinners = data.winners || [];
+        
+        // Get unique years from winners
+        const years = [...new Set(allWinners.map(w => w.year))].sort((a, b) => b - a);
+        if (years.length === 0) {
+          years.push(currentY, currentY - 1);
+        }
+        
+        const filtersDiv = document.querySelector('.filters');
+        filtersDiv.innerHTML = '<span class="tag active" data-year="all" onclick="filterYear(\'all\')">All Years</span>' +
+          years.map(year => 
+            `<span class="tag" data-year="${year}" onclick="filterYear(${year})">${year}</span>`
+          ).join('');
+        
+        renderWinners();
+      } catch (e) {
+        console.error('Failed to load winners:', e);
+        document.getElementById('winners-list').innerHTML = '<div class="empty-state"><p class="muted">No winners found. Winners will appear here once they are declared.</p></div>';
+      }
+    }
+
+    function filterYear(year) {
+      currentYear = year;
+      document.querySelectorAll('.filters .tag').forEach(tag => {
+        tag.classList.remove('active');
+        if (tag.getAttribute('data-year') == year) {
+          tag.classList.add('active');
+        }
+      });
+      renderWinners();
+    }
+
+    function renderWinners() {
+      const list = document.getElementById('winners-list');
+      
+      let filtered = allWinners;
+      if (currentYear !== 'all') {
+        filtered = allWinners.filter(w => w.year == currentYear);
+      }
+      
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="empty-state"><p class="muted">No winners found for the selected year.</p></div>';
+        return;
+      }
+      
+      // Group by category
+      const byCategory = {};
+      filtered.forEach(winner => {
+        const catName = winner.category_name || 'Unknown';
+        if (!byCategory[catName]) {
+          byCategory[catName] = [];
+        }
+        byCategory[catName].push(winner);
+      });
+      
+      list.innerHTML = Object.keys(byCategory).map(categoryName => {
+        const categoryWinners = byCategory[categoryName].sort((a, b) => a.rank - b.rank);
+        return `
+          <div class="winners-category-section">
+            <h3 class="category-title">${categoryName}</h3>
+            <div class="winners-grid">
+              ${categoryWinners.map(winner => {
+                const imageUrl = winner.image_url || 'https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=400&h=300&q=60';
+                const rankClass = winner.rank === 1 ? 'gold' : winner.rank === 2 ? 'silver' : winner.rank === 3 ? 'bronze' : 'rank-other';
+                const rankIcon = winner.rank === 1 ? '🥇' : winner.rank === 2 ? '🥈' : winner.rank === 3 ? '🥉' : `#${winner.rank}`;
+                
+                return `
+                <div class="winner-admin-card">
+                  <div class="winner-admin-image">
+                    <img src="${imageUrl}" alt="${winner.nominee_name}" onerror="this.src='https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=400&h=300&q=60'" />
+                    <div class="trophy-badge ${rankClass}">${rankIcon}</div>
+                  </div>
+                  <div class="winner-admin-content">
+                    <h4>${winner.nominee_name}</h4>
+                    ${winner.company_name ? `<p class="winner-company">${winner.company_name}</p>` : ''}
+                    <div class="winner-stats">
+                      <div class="stat-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                          <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span><strong>${winner.vote_count || 0}</strong> votes</span>
+                      </div>
+                      ${winner.country ? `<div class="stat-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3.055 11H5a2 2 0 0 1 2 2v1a2 2 0 0 0 2 2 2 2 0 0 1 2 2v2.945M8 3.935V5.5A2.5 2.5 0 0 0 10.5 8h.5a2 2 0 0 1 2 2 2 2 0 1 0 4 0 2 2 0 0 1 2-2h1.064M15 20.488V18a2 2 0 0 1 2-2h3.064M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"></path></svg><span>${winner.country}</span></div>` : ''}
+                    </div>
+                    ${winner.announced_at ? `<p class="announced-date">Announced: ${new Date(winner.announced_at).toLocaleDateString()}</p>` : ''}
+                  </div>
+                </div>
+              `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function logout() {
+      try {
+        await fetch('../api/admin/login.php?logout=1', { method: 'DELETE' });
+        window.location.href = 'login.html';
+      } catch (e) {
+        window.location.href = 'login.html';
+      }
+    }
+  </script>
+</body>
+</html>
+

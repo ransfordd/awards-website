@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nominate – ATC Awards</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/layout-header.css" />
+  <link rel="stylesheet" href="assets/css/layout-footer.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html"><img src="assets/img/ATC-LOGO.jpeg" alt="African Trade Awards" /></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+      </button>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="nominees.html">Nominees</a></li>
+          <li><a href="vote.html">Vote</a></li>
+          <li><a href="winners.html">Winners</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn primary" href="nominate.html">Nominate Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-banner" style="background: linear-gradient(135deg, rgba(0, 39, 64, 0.85) 0%, rgba(0, 39, 64, 0.75) 100%), url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;">
+      <div class="container hero-inner">
+        <h1 class="display" style="text-align: center; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);">Submit a Nomination</h1>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto;">Nominate an individual or organization for an ATC Award. Help us celebrate outstanding achievements in African trade and business. All nominations are reviewed by our expert panel.</p>
+      </div>
+    </section>
+
+    <section class="container pad">
+      <h2 id="nomination-form">Submit a Nomination</h2>
+      <p class="lead">Nominate an individual or organization for an ATC Award. All nominations are reviewed by our team.</p>
+
+    <form id="nomination-form" class="card form" style="max-width: 800px; margin: 0 auto;">
+      <label>
+        <span>Category *</span>
+        <select id="category-select" required>
+          <option value="">Select a category</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Nominee Name *</span>
+        <input type="text" id="nominee-name" placeholder="Name of individual or organization" required />
+      </label>
+
+      <label>
+        <span>Company/Organization Name</span>
+        <input type="text" id="company-name" placeholder="If applicable" />
+      </label>
+
+      <label>
+        <span>Your Email *</span>
+        <input type="email" id="email" placeholder="you@example.com" required />
+      </label>
+
+      <label>
+        <span>Phone Number</span>
+        <input type="tel" id="phone" placeholder="+1234567890" />
+      </label>
+
+      <label>
+        <span>Website</span>
+        <input type="url" id="website" placeholder="https://example.com" />
+      </label>
+
+      <label>
+        <span>Country</span>
+        <input type="text" id="country" placeholder="Country" />
+      </label>
+
+      <label>
+        <span>Image URL</span>
+        <input type="url" id="image-url" placeholder="https://example.com/image.jpg" />
+        <small class="muted">Link to nominee's logo or photo</small>
+      </label>
+
+      <label>
+        <span>Biography/Description *</span>
+        <textarea id="bio" rows="6" placeholder="Tell us about the nominee's achievements, impact, and why they deserve this award..." required></textarea>
+      </label>
+
+      <button type="submit" class="btn primary" id="submit-btn">Submit Nomination</button>
+      <p id="status-message" class="small muted" style="margin-top: 12px;"></p>
+    </form>
+
+    <section class="pad" style="max-width: 800px; margin: 0 auto;">
+      <h2>Nomination Process</h2>
+      <ol class="list">
+        <li>Complete the nomination form above</li>
+        <li>Our team will review your submission</li>
+        <li>You'll receive an email notification once reviewed</li>
+        <li>Approved nominees will be added to the voting platform</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo" href="index.html"><img src="assets/img/ATC-LOGO.jpeg" alt="African Trade Awards" /></a>
+        <p class="lead">Enjoy a transparent recognition program that celebrates excellence across African trade and business.</p>
+        <p>
+          Surabaya, Indonesia<br/>
+          Phone: (+62) 4444-4444
+        </p>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="nominees.html">Nominees</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Programme</h4>
+        <ul>
+          <li><a href="vote.html">Vote</a></li>
+          <li><a href="winners.html">Winners</a></li>
+          <li><a href="#">Sponsorship</a></li>
+          <li><a href="#">Media</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Press Kit</a></li>
+          <li><a href="#">Brand Assets</a></li>
+          <li><a href="#">Guidelines</a></li>
+          <li><a href="#">Tickets</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <div>African Trade Awards © <span id="year"></span>. All rights reserved</div>
+      <div>
+        <a href="#">Terms</a><span class="sep">•</span><a href="#">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Load categories
+    (async function() {
+      try {
+        const res = await fetch('api/categories.php');
+        const data = await res.json();
+        const select = document.getElementById('category-select');
+        select.innerHTML = '<option value="">Select a category</option>' +
+          (data.categories || []).map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      } catch (e) {
+        console.error('Failed to load categories:', e);
+      }
+    })();
+
+    // Handle form submission
+    document.getElementById('nomination-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      const status = document.getElementById('status-message');
+      
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      status.textContent = '';
+      
+      try {
+        const res = await fetch('api/nominate.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            category_id: parseInt(document.getElementById('category-select').value),
+            nominee_name: document.getElementById('nominee-name').value,
+            company_name: document.getElementById('company-name').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            website: document.getElementById('website').value,
+            country: document.getElementById('country').value,
+            image_url: document.getElementById('image-url').value,
+            bio: document.getElementById('bio').value
+          })
+        });
+        
+        const data = await res.json();
+        
+        if (!res.ok || data.error) {
+          throw new Error(data.error || 'Failed to submit nomination');
+        }
+        
+        status.textContent = data.message || 'Nomination submitted successfully!';
+        status.style.color = '#10b981';
+        document.getElementById('nomination-form').reset();
+        
+      } catch (err) {
+        status.textContent = err.message || 'Failed to submit nomination';
+        status.style.color = '#ef4444';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Nomination';
+      }
+    });
+  </script>
+</body>
+</html>
+

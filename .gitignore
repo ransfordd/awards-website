@@ -1,0 +1,29 @@
+# Configuration file with sensitive credentials
+config.php
+
+# Environment files
+.env
+.env.local
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Uploads directory (if you add file uploads)
+assets/img/uploads/
+

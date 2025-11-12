@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verify Email – ATC Awards</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+</head>
+<body>
+  <main class="container pad" style="min-height: 60vh; display: flex; align-items: center; justify-content: center;">
+    <div class="card" style="max-width: 500px; text-align: center; padding: 40px;">
+      <div id="loading">
+        <h2>Verifying your email...</h2>
+        <p class="muted">Please wait</p>
+      </div>
+      <div id="success" style="display: none;">
+        <h2 style="color: #10b981;">✓ Email Verified!</h2>
+        <p>Your vote has been confirmed and counted.</p>
+        <p class="muted">Thank you for participating in the ATC Awards!</p>
+        <a href="index.html" class="btn primary" style="margin-top: 20px;">Return to Home</a>
+      </div>
+      <div id="error" style="display: none;">
+        <h2 style="color: #ef4444;">Verification Failed</h2>
+        <p id="error-message" class="muted"></p>
+        <a href="vote.html" class="btn primary" style="margin-top: 20px;">Vote Again</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (async function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const token = urlParams.get('token');
+      
+      if (!token) {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('error').style.display = 'block';
+        document.getElementById('error-message').textContent = 'No verification token provided.';
+        return;
+      }
+      
+      try {
+        const res = await fetch(`api/verify-email.php?token=${encodeURIComponent(token)}`);
+        const data = await res.json();
+        
+        document.getElementById('loading').style.display = 'none';
+        
+        if (res.ok && data.ok) {
+          document.getElementById('success').style.display = 'block';
+        } else {
+          document.getElementById('error').style.display = 'block';
+          document.getElementById('error-message').textContent = data.error || 'Verification failed.';
+        }
+      } catch (err) {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('error').style.display = 'block';
+        document.getElementById('error-message').textContent = 'An error occurred. Please try again.';
+      }
+    })();
+  </script>
+</body>
+</html>
+

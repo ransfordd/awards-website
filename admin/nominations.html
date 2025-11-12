@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage Nominations – ATC Awards Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+  <style>
+    .page-header {
+      margin-bottom: 32px;
+    }
+    .page-header h1 {
+      margin: 0 0 8px 0;
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--brand) 0%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    .loading-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+    .loading-spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid var(--line);
+      border-top-color: var(--brand);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .filters .tag {
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: var(--panel);
+      border: 2px solid var(--line);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .filters .tag:hover {
+      border-color: var(--brand);
+      background: rgba(242, 194, 48, 0.1);
+    }
+    .filters .tag.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #0a2a3a;
+    }
+    .nomination-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+    .nomination-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      border-color: var(--brand);
+    }
+    .nomination-card.pending {
+      border-left: 4px solid #f59e0b;
+    }
+    .nomination-card.approved {
+      border-left: 4px solid #10b981;
+    }
+    .nomination-card.rejected {
+      border-left: 4px solid #ef4444;
+    }
+    .nomination-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+      gap: 16px;
+    }
+    .nomination-header h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .nomination-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .nomination-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .detail-item strong {
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .detail-item span {
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-header">
+    <div class="container admin-nav">
+      <div class="admin-nav-links">
+        <a href="index.html">Dashboard</a>
+        <a href="nominees.html">Nominees</a>
+        <a href="categories.html">Categories</a>
+        <a href="nominations.html" class="active">Nominations</a>
+        <a href="votes.html">Votes</a>
+        <a href="winners.html">Winners</a>
+      </div>
+      <div class="admin-nav-user">
+        <span id="admin-username"></span>
+        <a href="#" onclick="logout()">Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container pad">
+    <div class="page-header">
+      <h1>Manage Nominations</h1>
+      <p class="page-subtitle">Review and manage submitted nominations</p>
+    </div>
+    
+    <div class="filters">
+      <span class="tag active" data-status="all" onclick="filterStatus('all')">All</span>
+      <span class="tag" data-status="pending" onclick="filterStatus('pending')">Pending</span>
+      <span class="tag" data-status="approved" onclick="filterStatus('approved')">Approved</span>
+      <span class="tag" data-status="rejected" onclick="filterStatus('rejected')">Rejected</span>
+    </div>
+
+    <div id="nominations-list">
+      <div class="loading-state">
+        <div class="loading-spinner"></div>
+        <p>Loading nominations...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Reject Modal -->
+  <div class="modal" id="reject-modal">
+    <div class="modal-content">
+      <h3>Reject Nomination</h3>
+      <p class="muted">Add notes (optional):</p>
+      <textarea id="reject-notes" rows="4" style="width: 100%; padding: 12px; border: 2px solid var(--line); border-radius: 8px; margin: 12px 0;"></textarea>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeRejectModal()">Cancel</button>
+        <button class="btn primary" onclick="confirmReject()">Reject</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentStatus = 'all';
+    let currentRejectId = null;
+
+    // Check authentication
+    (async function() {
+      try {
+        const res = await fetch('../api/admin/login.php');
+        const data = await res.json();
+        if (!data.logged_in) {
+          window.location.href = 'login.html';
+          return;
+        }
+        document.getElementById('admin-username').textContent = data.username;
+        // Load nominations after setting up filters
+        setTimeout(() => loadNominations(), 100);
+      } catch (e) {
+        window.location.href = 'login.html';
+      }
+    })();
+
+    // Check URL parameter for initial filter
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlStatus = urlParams.get('status');
+    if (urlStatus) {
+      currentStatus = urlStatus;
+    }
+
+    function filterStatus(status) {
+      currentStatus = status;
+      document.querySelectorAll('.filters .tag').forEach(tag => {
+        tag.classList.remove('active');
+        if (tag.getAttribute('data-status') === status) {
+          tag.classList.add('active');
+        }
+      });
+      loadNominations();
+    }
+    
+    // Set initial filter from URL
+    if (urlStatus) {
+      document.querySelectorAll('.filters .tag').forEach(tag => {
+        tag.classList.remove('active');
+        if (tag.getAttribute('data-status') === urlStatus) {
+          tag.classList.add('active');
+        }
+      });
+    }
+
+    async function loadNominations() {
+      try {
+        const res = await fetch(`../api/admin/nominations.php?status=${currentStatus}`);
+        
+        // Check if response is JSON
+        const contentType = res.headers.get('content-type');
+        if (!contentType || !contentType.includes('application/json')) {
+          const text = await res.text();
+          throw new Error(`Server returned non-JSON response (${res.status}): ${text.substring(0, 200)}`);
+        }
+        
+        const data = await res.json();
+        
+        // Check for authentication error
+        if (res.status === 401 || data.error === 'Unauthorized') {
+          alert('Session expired. Please login again.');
+          window.location.href = 'login.html';
+          return;
+        }
+        
+        if (data.error) {
+          document.getElementById('nominations-list').innerHTML = `
+            <div style="padding: 20px; background: #fee2e2; border: 1px solid #ef4444; border-radius: 8px; color: #991b1b;">
+              <strong>Error:</strong> ${data.error}
+              ${data.error.includes('table does not exist') ? '<br><br><a href="../db/migrate.php" target="_blank" class="btn primary" style="margin-top: 12px; display: inline-block;">Run Database Migration</a>' : ''}
+            </div>
+          `;
+          return;
+        }
+        
+        renderNominations(data.nominations || []);
+      } catch (e) {
+        console.error('Load nominations error:', e);
+        document.getElementById('nominations-list').innerHTML = `
+          <div style="padding: 20px; background: #fee2e2; border: 1px solid #ef4444; border-radius: 8px; color: #991b1b;">
+            <strong>Error:</strong> ${e.message || 'Failed to load nominations'}
+            <br><br>Possible issues:
+            <ul style="margin: 12px 0; padding-left: 20px;">
+              <li>Database table doesn't exist - <a href="../db/migrate.php" target="_blank">Run Migration</a></li>
+              <li>Session expired - <a href="login.html">Login again</a></li>
+              <li>Check browser console (F12) for more details</li>
+            </ul>
+          </div>
+        `;
+      }
+    }
+
+    function renderNominations(nominations) {
+      const list = document.getElementById('nominations-list');
+      
+      if (nominations.length === 0) {
+        list.innerHTML = '<p class="muted">No nominations found.</p>';
+        return;
+      }
+      
+      list.innerHTML = nominations.map(n => `
+        <div class="nomination-card ${n.status}">
+          <div class="nomination-header">
+            <div style="flex: 1;">
+              <h3>${n.nominee_name}</h3>
+              <p class="muted" style="margin: 0 0 12px 0; font-size: 1rem;">${n.category_name}</p>
+              <span class="tag" style="background: ${n.status === 'pending' ? '#f59e0b' : n.status === 'approved' ? '#10b981' : '#ef4444'}; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 700;">
+                ${n.status.charAt(0).toUpperCase() + n.status.slice(1)}
+              </span>
+            </div>
+            <div class="nomination-actions">
+              ${n.status === 'pending' ? `
+                <button class="btn primary" onclick="approveNomination(${n.id})" style="padding: 10px 20px; font-weight: 600;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 6px;">
+                    <path d="M20 6L9 17l-5-5"></path>
+                  </svg>
+                  Approve
+                </button>
+                <button class="btn" onclick="openRejectModal(${n.id})" style="padding: 10px 20px; font-weight: 600;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 6px;">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                  Reject
+                </button>
+              ` : ''}
+            </div>
+          </div>
+          <div class="nomination-details">
+            ${n.company_name ? `
+              <div class="detail-item">
+                <strong>Company</strong>
+                <span>${n.company_name}</span>
+              </div>
+            ` : ''}
+            ${n.email ? `
+              <div class="detail-item">
+                <strong>Email</strong>
+                <span>${n.email}</span>
+              </div>
+            ` : ''}
+            ${n.country ? `
+              <div class="detail-item">
+                <strong>Country</strong>
+                <span>${n.country}</span>
+              </div>
+            ` : ''}
+            <div class="detail-item">
+              <strong>Submitted</strong>
+              <span>${new Date(n.submitted_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+            </div>
+          </div>
+          ${n.bio ? `
+            <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line);">
+              <strong style="color: var(--muted); font-size: 0.875rem;">Bio:</strong>
+              <p style="margin: 8px 0 0 0; color: var(--text); line-height: 1.6;">${n.bio}</p>
+            </div>
+          ` : ''}
+          ${n.admin_notes ? `
+            <div style="margin-top: 16px; padding: 12px; background: rgba(239, 68, 68, 0.1); border-radius: 8px; border-left: 3px solid #ef4444;">
+              <strong style="color: #ef4444; font-size: 0.875rem;">Admin Notes:</strong>
+              <p style="margin: 8px 0 0 0; color: var(--text);">${n.admin_notes}</p>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    async function approveNomination(id) {
+      if (!confirm('Approve this nomination?')) return;
+      
+      try {
+        const res = await fetch('../api/admin/nominations.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'approve', id })
+        });
+        
+        const data = await res.json();
+        if (data.ok) {
+          alert('Nomination approved!');
+          loadNominations();
+        } else {
+          alert(data.error || 'Failed to approve');
+        }
+      } catch (e) {
+        alert('Failed to approve nomination');
+      }
+    }
+
+    function openRejectModal(id) {
+      currentRejectId = id;
+      document.getElementById('reject-modal').classList.add('active');
+    }
+
+    function closeRejectModal() {
+      currentRejectId = null;
+      document.getElementById('reject-modal').classList.remove('active');
+      document.getElementById('reject-notes').value = '';
+    }
+
+    async function confirmReject() {
+      if (!currentRejectId) return;
+      
+      try {
+        const res = await fetch('../api/admin/nominations.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            action: 'reject', 
+            id: currentRejectId,
+            notes: document.getElementById('reject-notes').value
+          })
+        });
+        
+        const data = await res.json();
+        if (data.ok) {
+          alert('Nomination rejected');
+          closeRejectModal();
+          loadNominations();
+        } else {
+          alert(data.error || 'Failed to reject');
+        }
+      } catch (e) {
+        alert('Failed to reject nomination');
+      }
+    }
+
+    async function logout() {
+      try {
+        await fetch('../api/admin/login.php?logout=1', { method: 'DELETE' });
+        window.location.href = 'login.html';
+      } catch (e) {
+        window.location.href = 'login.html';
+      }
+    }
+  </script>
+</body>
+</html>
+

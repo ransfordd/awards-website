@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Categories – African Trade Awards</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/layout-header.css" />
+  <link rel="stylesheet" href="assets/css/pages/categories.css" />
+  <link rel="stylesheet" href="assets/css/layout-footer.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html"><img src="assets/img/ATC-LOGO.jpeg" alt="African Trade Awards" /></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+      </button>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a class="active" href="categories.html">Categories</a></li>
+          <li><a href="nominees.html">Nominees</a></li>
+          <li><a href="vote.html">Vote</a></li>
+          <li><a href="winners.html">Winners</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn primary" href="nominate.html">Nominate Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-banner" style="background: linear-gradient(135deg, rgba(0, 39, 64, 0.85) 0%, rgba(0, 39, 64, 0.75) 100%), url('https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;">
+      <div class="container hero-inner">
+        <h1 class="display" style="text-align: center; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);">Award Categories</h1>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto;">Explore the program areas we honor each year. Categories evolve to reflect Africa's trade landscape and celebrate excellence across all sectors.</p>
+      </div>
+    </section>
+
+    <section class="container pad categories-page">
+      <!-- Search and Filters -->
+      <div class="categories-controls">
+        <div class="search-wrapper">
+          <input type="search" id="category-search" placeholder="Search categories..." class="search-input" aria-label="Search categories">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor">
+            <circle cx="9" cy="9" r="6"></circle>
+            <path d="m15 15-3-3"></path>
+          </svg>
+        </div>
+        <div class="year-selector-wrapper">
+          <label for="year-select" class="year-label">Year:</label>
+          <select id="year-select" class="year-select" aria-label="Select year">
+            <option value="">Loading...</option>
+          </select>
+        </div>
+        <div class="status-filter-wrapper">
+          <label for="status-filter" class="status-label">Status:</label>
+          <select id="status-filter" class="status-filter" aria-label="Filter by status">
+            <option value="">All Status</option>
+            <option value="open">Voting Open</option>
+            <option value="closed">Voting Closed</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tag Filters (will be populated dynamically) -->
+      <div class="tags filters" id="tag-filters" style="display: none;">
+        <span class="tag active" data-filter="all" role="button" tabindex="0">All</span>
+      </div>
+
+      <!-- Quick Jump Navigation (will be populated dynamically) -->
+      <nav class="quick-jump" id="quick-jump" aria-label="Quick jump to categories" style="display: none;">
+      </nav>
+
+      <!-- Loading State -->
+      <div id="categories-loading" class="loading-state">
+        <div class="loading-spinner"></div>
+        <p>Loading categories...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div id="categories-empty" class="empty-state" style="display: none;">
+        <p>No categories found. Try adjusting your filters.</p>
+      </div>
+
+      <!-- Categories Grid -->
+      <div class="grid cards card-tiles" id="categories-grid">
+      </div>
+
+    <section class="pad">
+      <h2>How We Judge</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Innovation</h3>
+          <p class="muted">Novel solutions, originality, and ability to address long‑standing barriers in African trade.</p>
+        </div>
+        <div class="card">
+          <h3>Impact</h3>
+          <p class="muted">Measured outcomes such as market access, jobs created, cost/time reductions, and inclusivity.</p>
+        </div>
+        <div class="card">
+          <h3>Sustainability</h3>
+          <p class="muted">Long‑term viability, governance, compliance, and environmental/social responsibility.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pad timeline">
+      <h2>Submission Timeline</h2>
+      <ol class="steps">
+        <li class="step">
+          <div class="marker">1</div>
+          <div class="step-card card">
+            <h3>Call for Entries</h3>
+            <p class="muted">Entries open and guidelines published. Organizations prepare documentation and evidence.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="marker">2</div>
+          <div class="step-card card">
+            <h3>Screening</h3>
+            <p class="muted">Eligibility checks and verification to shortlist qualified submissions for judging.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="marker">3</div>
+          <div class="step-card card">
+            <h3>Jury Evaluation</h3>
+            <p class="muted">Independent panel scores entries against criteria and recommends finalists.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="marker">4</div>
+          <div class="step-card card">
+            <h3>Final Selection</h3>
+            <p class="muted">Scores validated and winners approved by the awards committee.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="marker">5</div>
+          <div class="step-card card">
+            <h3>Awards Ceremony</h3>
+            <p class="muted">Winners announced and celebrated at the Africa Trade Awards ceremony.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="container pad faq">
+      <h2>Categories FAQ</h2>
+      <details>
+        <summary>Who can submit an entry?</summary>
+        <p>Public or private organizations, NGOs, and individuals where applicable. Entries must be tied to eligible regions.</p>
+      </details>
+      <details>
+        <summary>What evidence should I include?</summary>
+        <p>Impact metrics, case studies, user testimonials, and compliance/quality certifications where relevant.</p>
+      </details>
+      <details>
+        <summary>Can I submit to multiple categories?</summary>
+        <p>Yes, as long as the submission meets the criteria for each category. Provide tailored evidence per category.</p>
+      </details>
+    </section>
+
+    <section class="pad">
+      <div class="cta-banner card">
+        <h2>Nominate Your Organization</h2>
+        <p class="muted">Think your work deserves recognition? Submit your entry or request the full criteria pack.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="contact.html">Start Nomination</a>
+          <a class="btn" href="#">Download criteria</a>
+        </div>
+      </div>
+    </section>
+    <div id="criteria-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="criteria-title">
+      <div class="modal-backdrop" data-close="modal"></div>
+      <div class="modal-dialog" role="document">
+        <button class="modal-close" aria-label="Close" data-close="modal">×</button>
+        <h3 id="criteria-title">Category Criteria</h3>
+        <div class="modal-content">
+          <p class="muted">Detailed criteria and past winners will appear here.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo" href="index.html"><img src="assets/img/ATC-LOGO.jpeg" alt="African Trade Awards" /></a>
+        <p class="lead">Enjoy a transparent recognition program that celebrates excellence across African trade and business.</p>
+        <p>
+          Surabaya, Indonesia<br/>
+          Phone: (+62) 4444-4444
+        </p>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="nominees.html">Nominees</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Programme</h4>
+        <ul>
+          <li><a href="vote.html">Vote</a></li>
+          <li><a href="winners.html">Winners</a></li>
+          <li><a href="#">Sponsorship</a></li>
+          <li><a href="#">Media</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Press Kit</a></li>
+          <li><a href="#">Brand Assets</a></li>
+          <li><a href="#">Guidelines</a></li>
+          <li><a href="#">Tickets</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <div>African Trade Awards © <span id="year"></span>. All rights reserved</div>
+      <div>
+        <a href="#">Terms</a><span class="sep">•</span><a href="#">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

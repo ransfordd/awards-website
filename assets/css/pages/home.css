@@ -1,0 +1,233 @@
+/* ============================================
+   HOMEPAGE SPECIFIC STYLES
+   ============================================ */
+
+/* Award Categories Section */
+.home-categories {
+  position: relative;
+}
+
+.home-categories h2 {
+  margin-bottom: var(--space-md);
+  position: relative;
+  display: inline-block;
+}
+
+.home-categories h2::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 80px;
+  height: 4px;
+  background: var(--brand-gradient);
+  border-radius: 2px;
+}
+
+.home-categories > p {
+  max-width: 700px;
+  font-size: 1.125rem;
+  margin-bottom: var(--space-2xl);
+  line-height: 1.7;
+}
+
+.home-categories .card-tiles {
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2xl);
+  margin-bottom: var(--space-2xl);
+}
+
+.home-categories .card {
+  padding: 0;
+  overflow: hidden;
+  transition: var(--transition);
+  border: 2px solid var(--line);
+  position: relative;
+}
+
+.home-categories .card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--brand-gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: var(--transition);
+  z-index: 2;
+}
+
+.home-categories .card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--brand);
+}
+
+.home-categories .card:hover::before {
+  transform: scaleX(1);
+}
+
+.home-categories .thumb {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  margin-bottom: 0;
+  border-radius: 0;
+  transition: var(--transition);
+  position: relative;
+}
+
+.home-categories .card:hover .thumb {
+  transform: scale(1.05);
+}
+
+.home-categories .card > h3 {
+  padding: var(--space-xl) var(--space-xl) var(--space-md);
+  margin-bottom: var(--space-sm);
+  font-size: 1.5rem;
+  color: var(--text);
+  position: relative;
+}
+
+.home-categories .card > p.muted {
+  padding: 0 var(--space-xl);
+  margin-bottom: var(--space-lg);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.home-categories .card .list {
+  padding: 0 var(--space-xl);
+  margin-bottom: var(--space-lg);
+  list-style: none;
+}
+
+.home-categories .card .list li {
+  position: relative;
+  padding-left: var(--space-lg);
+  margin-bottom: var(--space-sm);
+  line-height: 1.6;
+}
+
+.home-categories .card .list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.home-categories .card .small {
+  padding: 0 var(--space-xl) var(--space-xl);
+  margin-top: auto;
+}
+
+.home-categories .card .small a {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: var(--transition);
+  position: relative;
+}
+
+.home-categories .card .small a::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--brand-gradient);
+  transition: var(--transition);
+}
+
+.home-categories .card .small a:hover {
+  gap: var(--space-sm);
+}
+
+.home-categories .card .small a:hover::after {
+  width: 100%;
+}
+
+.home-categories .btn.strong {
+  margin-top: var(--space-xl);
+  padding: 1rem 2.5rem;
+  font-size: 1.125rem;
+  box-shadow: var(--shadow-md);
+}
+
+.home-categories .btn.strong:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Values Section */
+.values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-lg);
+}
+
+.value-card {
+  text-align: center;
+  padding: var(--space-xl);
+  transition: var(--transition);
+  position: relative;
+}
+
+.value-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: var(--brand-gradient);
+  border-radius: 2px;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.value-card:hover::before {
+  opacity: 1;
+}
+
+.value-card .icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-md);
+  display: block;
+  transition: var(--transition);
+}
+
+.value-card:hover .icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.value-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .home-categories .card-tiles {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .home-categories .thumb {
+    height: 220px;
+  }
+
+  .home-categories h2::after {
+    width: 60px;
+  }
+}

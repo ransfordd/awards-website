@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage Nominees – ATC Awards Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+  <style>
+    /* Nominee Admin Cards */
+    .nominee-admin-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 0;
+      margin-bottom: var(--space-lg);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      box-shadow: var(--shadow);
+    }
+
+    .nominee-admin-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--brand);
+    }
+
+    .nominee-admin-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--line);
+      transition: var(--transition);
+    }
+
+    .nominee-admin-card.approved::before {
+      background: #10b981;
+    }
+
+    .nominee-admin-card.pending::before {
+      background: #f59e0b;
+    }
+
+    .nominee-admin-card.rejected::before {
+      background: #ef4444;
+    }
+
+    .nominee-admin-image {
+      width: 200px;
+      height: 200px;
+      overflow: hidden;
+      background: #e5e7eb;
+      flex-shrink: 0;
+    }
+
+    .nominee-admin-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nominee-admin-content {
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .nominee-admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .nominee-admin-header h3 {
+      margin: 0 0 4px 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nominee-category {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .status-badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: capitalize;
+      white-space: nowrap;
+    }
+
+    .status-badge.status-approved {
+      background: #10b981;
+      color: white;
+    }
+
+    .status-badge.status-pending {
+      background: #f59e0b;
+      color: white;
+    }
+
+    .status-badge.status-rejected {
+      background: #ef4444;
+      color: white;
+    }
+
+    .nominee-admin-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      margin-top: var(--space-sm);
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .detail-item svg {
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+
+    .nominee-bio {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .nominee-website {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nominee-website:hover {
+      text-decoration: underline;
+      gap: 8px;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filters .tag {
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: var(--panel);
+      border: 2px solid var(--line);
+      color: var(--text);
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .filters .tag:hover {
+      border-color: var(--brand);
+      background: rgba(242, 194, 48, 0.1);
+    }
+
+    .filters .tag.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #0a2a3a;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nominee-admin-card {
+        grid-template-columns: 1fr;
+      }
+
+      .nominee-admin-image {
+        width: 100%;
+        height: 200px;
+      }
+
+      .nominee-admin-details {
+        flex-direction: column;
+        gap: var(--space-sm);
+      }
+    }
+    .page-header {
+      margin-bottom: 32px;
+    }
+    .page-header h1 {
+      margin: 0 0 8px 0;
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--brand) 0%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    .loading-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+    .loading-spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid var(--line);
+      border-top-color: var(--brand);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-header">
+    <div class="container admin-nav">
+      <div class="admin-nav-links">
+        <a href="index.html">Dashboard</a>
+        <a href="nominees.html" class="active">Nominees</a>
+        <a href="categories.html">Categories</a>
+        <a href="nominations.html">Nominations</a>
+        <a href="votes.html">Votes</a>
+        <a href="winners.html">Winners</a>
+      </div>
+      <div class="admin-nav-user">
+        <span id="admin-username"></span>
+        <a href="#" onclick="logout()">Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container pad">
+    <div class="page-header">
+      <h1>Manage Nominees</h1>
+      <p class="page-subtitle">View and manage all nominees</p>
+    </div>
+    
+    <div class="filters" style="margin-bottom: 24px;">
+      <span class="tag active" data-category="all" onclick="filterCategory('all')">All Categories</span>
+    </div>
+
+    <div id="nominees-list">
+      <div class="loading-state">
+        <div class="loading-spinner"></div>
+        <p>Loading nominees...</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let currentCategory = 'all';
+    let allCategories = [];
+    let allNominees = [];
+
+    // Check authentication
+    (async function() {
+      try {
+        const res = await fetch('../api/admin/login.php');
+        const data = await res.json();
+        if (!data.logged_in) {
+          window.location.href = 'login.html';
+          return;
+        }
+        document.getElementById('admin-username').textContent = data.username;
+        await loadCategories();
+        await loadNominees();
+      } catch (e) {
+        window.location.href = 'login.html';
+      }
+    })();
+
+    async function loadCategories() {
+      try {
+        const res = await fetch('../api/categories.php');
+        const data = await res.json();
+        allCategories = data.categories || [];
+        
+        // Create shorter names for category filters
+        function getShortName(name) {
+          const shortNames = {
+            'Trade Facilitator of the Year': 'Trade Facilitator',
+            'Export Excellence Award': 'Export Excellence',
+            'African Market Integration Award': 'Market Integration',
+            'Trade Innovation Award': 'Trade Innovation',
+            'Financial Services for Trade': 'Financial Services',
+            'Young Trade Entrepreneur': 'Young Entrepreneur',
+            'Digital Trade Solutions': 'Digital Solutions',
+            'Lifetime Achievement Award': 'Lifetime Achievement'
+          };
+          return shortNames[name] || name;
+        }
+        
+        const filtersDiv = document.querySelector('.filters');
+        filtersDiv.innerHTML = '<span class="tag active" data-category="all" onclick="filterCategory(\'all\')">All Categories</span>' +
+          allCategories.map(cat => {
+            const shortName = getShortName(cat.name);
+            return `<span class="tag" data-category="${cat.id}" onclick="filterCategory(${cat.id})" title="${cat.name}">${shortName}</span>`;
+          }).join('');
+      } catch (e) {
+        console.error('Failed to load categories:', e);
+      }
+    }
+
+    async function loadNominees() {
+      try {
+        const res = await fetch('../api/nominees.php?all=1&include_pending=1');
+        const data = await res.json();
+        allNominees = data.nominees || [];
+        renderNominees();
+      } catch (e) {
+        console.error('Failed to load nominees:', e);
+        document.getElementById('nominees-list').innerHTML = '<p class="muted">Failed to load nominees.</p>';
+      }
+    }
+
+    function filterCategory(categoryId) {
+      currentCategory = categoryId;
+      document.querySelectorAll('.filters .tag').forEach(tag => {
+        tag.classList.remove('active');
+        if (tag.getAttribute('data-category') == categoryId) {
+          tag.classList.add('active');
+        }
+      });
+      renderNominees();
+    }
+
+    function renderNominees() {
+      const list = document.getElementById('nominees-list');
+      
+      let filtered = allNominees;
+      if (currentCategory !== 'all') {
+        filtered = allNominees.filter(n => n.category_id == currentCategory);
+      }
+      
+      if (filtered.length === 0) {
+        list.innerHTML = '<p class="muted">No nominees found.</p>';
+        return;
+      }
+      
+      list.innerHTML = filtered.map(n => {
+        const imageUrl = n.image_url || 'https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=400&h=300&q=60';
+        const bioSnippet = n.bio ? (n.bio.length > 150 ? n.bio.substring(0, 150) + '...' : n.bio) : '';
+        
+        return `
+        <div class="nominee-admin-card ${n.status || 'approved'}">
+          <div class="nominee-admin-image">
+            <img src="${imageUrl}" alt="${n.name}" onerror="this.src='https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=400&h=300&q=60'" />
+          </div>
+          <div class="nominee-admin-content">
+            <div class="nominee-admin-header">
+              <div>
+                <h3>${n.name}</h3>
+                <p class="nominee-category">${n.category_name || 'Unknown Category'}</p>
+              </div>
+              <span class="status-badge status-${n.status || 'approved'}">
+                ${(n.status || 'approved').charAt(0).toUpperCase() + (n.status || 'approved').slice(1)}
+              </span>
+            </div>
+            <div class="nominee-admin-details">
+              ${n.company_name ? `
+                <div class="detail-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span><strong>Company:</strong> ${n.company_name}</span>
+                </div>
+              ` : ''}
+              ${n.country ? `
+                <div class="detail-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M3.055 11H5a2 2 0 0 1 2 2v1a2 2 0 0 0 2 2 2 2 0 0 1 2 2v2.945M8 3.935V5.5A2.5 2.5 0 0 0 10.5 8h.5a2 2 0 0 1 2 2 2 2 0 1 0 4 0 2 2 0 0 1 2-2h1.064M15 20.488V18a2 2 0 0 1 2-2h3.064M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"></path>
+                  </svg>
+                  <span><strong>Country:</strong> ${n.country}</span>
+                </div>
+              ` : ''}
+              ${n.verified_vote_count !== undefined ? `
+                <div class="detail-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"></path>
+                  </svg>
+                  <span><strong>Votes:</strong> ${n.verified_vote_count || 0}</span>
+                </div>
+              ` : ''}
+            </div>
+            ${bioSnippet ? `<p class="nominee-bio">${bioSnippet}</p>` : ''}
+            ${n.website ? `<a href="${n.website}" target="_blank" class="nominee-website">Visit Website →</a>` : ''}
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    async function logout() {
+      try {
+        await fetch('../api/admin/login.php?logout=1', { method: 'DELETE' });
+        window.location.href = 'login.html';
+      } catch (e) {
+        window.location.href = 'login.html';
+      }
+    }
+  </script>
+</body>
+</html>
+
