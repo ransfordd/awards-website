@@ -173,12 +173,13 @@
 
 .nav-toggle span {
   display: block;
-  width: 24px;
+  width: 22px;
   height: 2px;
   background: currentColor;
   border-radius: 2px;
   transition: var(--transition);
   position: relative;
+  margin: 0 auto;
 }
 
 .nav-toggle span::before,
@@ -190,14 +191,16 @@
   background: currentColor;
   border-radius: 2px;
   transition: var(--transition);
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .nav-toggle span::before {
-  top: -8px;
+  top: -7px;
 }
 
 .nav-toggle span::after {
-  bottom: -8px;
+  top: 7px;
 }
 
 .nav-toggle.active span {
@@ -206,12 +209,12 @@
 
 .nav-toggle.active span::before {
   top: 0;
-  transform: rotate(45deg);
+  transform: translateX(-50%) rotate(45deg);
 }
 
 .nav-toggle.active span::after {
-  bottom: 0;
-  transform: rotate(-45deg);
+  top: 0;
+  transform: translateX(-50%) rotate(-45deg);
 }
 
 /* Mobile Navigation */
@@ -232,10 +235,14 @@
     overflow: hidden;
     transition: max-height 0.3s ease, padding 0.3s ease;
     padding: 0;
+    z-index: 1100;
+    max-width: 100%;
+    margin: 0 auto;
+    overflow-y: auto;
   }
 
   .site-nav.open {
-    max-height: 500px;
+    max-height: calc(100vh - 72px);
     padding: var(--space-md) 0;
   }
 
@@ -244,11 +251,27 @@
     gap: var(--space-xs);
     padding: 0 var(--space-md);
     align-items: stretch;
+    width: 100%;
+  }
+
+  .site-nav li {
+    width: 100%;
   }
 
   .site-nav a {
-    padding: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
     border-radius: var(--radius);
+    width: 100%;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .header-cta {

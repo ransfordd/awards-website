@@ -7,29 +7,141 @@
  * Or access via browser: http://your-domain/db/migrate.php
  */
 
-require __DIR__ . '/../api/db.php';
+// Set content type to HTML for better error display
+header('Content-Type: text/html; charset=utf-8');
+
+// Load configuration first
+$config_path = __DIR__ . '/../config.php';
+if (!file_exists($config_path)) {
+  die("<h1>Error</h1><p>config.php not found! Please create it first.</p>");
+}
+
+require_once $config_path;
+
+// Get database credentials
+$DB_HOST = defined('DB_HOST') ? DB_HOST : 'localhost';
+$DB_USER = defined('DB_USER') ? DB_USER : 'root';
+$DB_PASS = defined('DB_PASS') ? DB_PASS : '';
+$DB_NAME = defined('DB_NAME') ? DB_NAME : 'atc_awards';
+
+// Disable error reporting for connection attempts
+mysqli_report(MYSQLI_REPORT_OFF);
+
+// Try to connect directly first to get better error messages
+$conn = @new mysqli($DB_HOST, $DB_USER, $DB_PASS, $DB_NAME);
+
+if ($conn->connect_error) {
+  // If database doesn't exist, try to create it
+  $conn_raw = @new mysqli($DB_HOST, $DB_USER, $DB_PASS);
+  if ($conn_raw->connect_error) {
+    echo "<h1>Database Connection Error</h1>";
+    echo "<div style='background: #ffebee; padding: 20px; border-radius: 5px; margin: 20px;'>";
+    echo "<strong>Error:</strong> " . htmlspecialchars($conn_raw->connect_error) . "<br><br>";
+    echo "<strong>Configuration:</strong><br>";
+    echo "Host: " . htmlspecialchars($DB_HOST) . "<br>";
+    echo "User: " . htmlspecialchars($DB_USER) . "<br>";
+    echo "Database: " . htmlspecialchars($DB_NAME) . "<br><br>";
+    echo "<strong>Possible solutions:</strong><ul>";
+    echo "<li>Verify your database credentials in <code>config.php</code></li>";
+    echo "<li>Check with your hosting provider for the correct database host (it might not be 'localhost')</li>";
+    echo "<li>Ensure the database user exists and has proper permissions</li>";
+    echo "<li>Try running <a href='test-connection.php'>test-connection.php</a> to diagnose the issue</li>";
+    echo "</ul></div>";
+    echo "<p><a href='test-connection.php'>← Run Connection Test</a></p>";
+    exit;
+  }
+  
+  // Try to create database (use backticks for database name with hyphens)
+  $escaped_db_name = $conn_raw->real_escape_string($DB_NAME);
+  $conn_raw->query("CREATE DATABASE IF NOT EXISTS `$escaped_db_name` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+  $conn_raw->close();
+  
+  // Try connecting again (use backticks in connection)
+  $conn = @new mysqli($DB_HOST, $DB_USER, $DB_PASS, $DB_NAME);
+  if ($conn->connect_error) {
+    echo "<h1>Database Connection Error</h1>";
+    echo "<div style='background: #ffebee; padding: 20px; border-radius: 5px; margin: 20px;'>";
+    echo "<strong>Error:</strong> " . htmlspecialchars($conn->connect_error) . "<br><br>";
+    echo "The database could not be created or accessed. Please check your credentials and permissions.";
+    echo "</div>";
+    echo "<p><a href='test-connection.php'>← Run Connection Test</a></p>";
+    exit;
+  }
+}
+
+// Set charset to utf8mb4
+$conn->set_charset("utf8mb4");
 
 function columnExists($conn, $table, $column) {
   $result = $conn->query("SHOW COLUMNS FROM `$table` LIKE '$column'");
-  return $result->num_rows > 0;
+  return $result && $result->num_rows > 0;
 }
 
 function tableExists($conn, $table) {
   $result = $conn->query("SHOW TABLES LIKE '$table'");
-  return $result->num_rows > 0;
+  return $result && $result->num_rows > 0;
 }
 
 function indexExists($conn, $table, $index) {
   $result = $conn->query("SHOW INDEX FROM `$table` WHERE Key_name = '$index'");
-  return $result->num_rows > 0;
+  return $result && $result->num_rows > 0;
 }
 
-$conn = get_db();
 $errors = [];
 $success = [];
 
+echo "<!DOCTYPE html><html><head><title>Database Migration</title>";
+echo "<style>body{font-family:Arial,sans-serif;padding:20px;background:#f5f5f5;}";
+echo ".container{max-width:900px;margin:0 auto;background:white;padding:30px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,0.1);}";
+echo "h1{color:#002740;}pre{background:#f5f5f5;padding:15px;border-radius:5px;overflow-x:auto;}</style>";
+echo "</head><body><div class='container'>";
 echo "<h1>Database Migration</h1>";
 echo "<pre>";
+
+// First, create base tables from schema.sql if they don't exist
+$base_tables = ['categories', 'nominees', 'votes'];
+$missing_tables = [];
+foreach ($base_tables as $table) {
+  if (!tableExists($conn, $table)) {
+    $missing_tables[] = $table;
+  }
+}
+
+if (!empty($missing_tables)) {
+  echo "Creating base tables from schema.sql...\n";
+  $schema_path = __DIR__ . '/schema.sql';
+  if (file_exists($schema_path)) {
+    $schema = file_get_contents($schema_path);
+    if ($schema !== false) {
+      // Split by semicolon and execute each statement
+      $statements = array_filter(array_map('trim', explode(';', $schema)));
+      foreach ($statements as $stmt) {
+        if (!empty($stmt) && !preg_match('/^--/', $stmt)) {
+          try {
+            $conn->query($stmt);
+            if (preg_match('/CREATE TABLE.*?(\w+)/i', $stmt, $matches)) {
+              $table_name = $matches[1];
+              if (in_array($table_name, $missing_tables)) {
+                $success[] = "Created base table $table_name";
+              }
+            }
+          } catch (Exception $e) {
+            // Ignore errors for existing tables or duplicate inserts
+            if (strpos($e->getMessage(), 'already exists') === false && 
+                strpos($e->getMessage(), 'Duplicate entry') === false) {
+              $errors[] = "Schema error: " . $e->getMessage();
+            }
+          }
+        }
+      }
+    } else {
+      $errors[] = "Could not read schema.sql file";
+    }
+  } else {
+    $errors[] = "schema.sql file not found at $schema_path";
+  }
+  echo "\n";
+}
 
 // Enhanced nominees table
 $nomineeColumns = [
@@ -205,5 +317,6 @@ if (!empty($errors)) {
 }
 
 echo "</pre>";
+echo "</div></body></html>";
 ?>
 

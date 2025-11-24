@@ -83,6 +83,24 @@
   max-width: 100%;
 }
 
+@media (max-width: 600px) {
+  .nominees-page .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .nominees-page .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nominees-page .filters .tag {
+    flex: 0 0 auto;
+  }
+}
+
 .nominees-page .filters .tag {
   cursor: pointer;
   user-select: none;

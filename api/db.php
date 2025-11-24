@@ -19,10 +19,10 @@ if (file_exists($config_path)) {
   $DB_NAME = defined('DB_NAME') ? DB_NAME : 'atc_awards';
 } else {
   // Fallback to environment variables or defaults (for local development)
-  $DB_HOST = getenv('ATC_DB_HOST') ?: '127.0.0.1';
-  $DB_USER = getenv('ATC_DB_USER') ?: 'root';
-  $DB_PASS = getenv('ATC_DB_PASS') ?: '';
-  $DB_NAME = getenv('ATC_DB_NAME') ?: 'atc_awards';
+$DB_HOST = getenv('ATC_DB_HOST') ?: '127.0.0.1';
+$DB_USER = getenv('ATC_DB_USER') ?: 'root';
+$DB_PASS = getenv('ATC_DB_PASS') ?: '';
+$DB_NAME = getenv('ATC_DB_NAME') ?: 'atc_awards';
 }
 
 function db_connect_raw($host, $user, $pass) {
@@ -45,8 +45,8 @@ function init_db_if_needed($host, $user, $pass, $name) {
   $root = db_connect_raw($host, $user, $pass);
   if ($root) {
     // Use backticks for database name in case it contains special characters (like hyphens)
-    $root->query("CREATE DATABASE IF NOT EXISTS `$name` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
-    $root->close();
+  $root->query("CREATE DATABASE IF NOT EXISTS `$name` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+  $root->close();
   }
 
   $conn = db_connect_db($host, $user, $pass, $name);

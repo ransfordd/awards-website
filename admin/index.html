@@ -144,6 +144,9 @@
 <body>
   <div class="admin-header">
     <div class="container admin-nav">
+      <button class="admin-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+      </button>
       <div class="admin-nav-links">
         <a href="index.html" class="active">Dashboard</a>
         <a href="nominees.html">Nominees</a>
@@ -280,24 +283,27 @@
         <h2>Top Nominees</h2>
         <p class="section-subtitle">Leading nominees by verified votes</p>
       </div>
-      <div class="admin-card">
-        <table class="admin-table">
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>Nominee</th>
-              <th>Category</th>
-              <th style="text-align: right;">Votes</th>
-            </tr>
-          </thead>
-          <tbody id="top-nominees-list">
-            <tr><td colspan="4" style="text-align: center; padding: 40px;">Loading...</td></tr>
-          </tbody>
-        </table>
+      <div class="admin-card admin-card--table">
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Nominee</th>
+                <th>Category</th>
+                <th style="text-align: right;">Votes</th>
+              </tr>
+            </thead>
+            <tbody id="top-nominees-list">
+              <tr><td colspan="4" style="text-align: center; padding: 40px;">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>
 
+  <script src="../assets/js/admin-nav.js"></script>
   <script>
     // Check authentication
     (async function() {

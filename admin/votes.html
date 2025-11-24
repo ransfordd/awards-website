@@ -110,6 +110,9 @@
 <body>
   <div class="admin-header">
     <div class="container admin-nav">
+      <button class="admin-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+      </button>
       <div class="admin-nav-links">
         <a href="index.html">Dashboard</a>
         <a href="nominees.html">Nominees</a>
@@ -171,6 +174,7 @@
     </div>
   </main>
 
+  <script src="../assets/js/admin-nav.js"></script>
   <script>
     let currentStatus = 'all';
     let currentYear = new Date().getFullYear();
